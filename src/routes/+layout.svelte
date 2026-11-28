@@ -1,8 +1,29 @@
 <script lang="ts">
 	import type { LayoutProps } from './$types';
 	import { resolve } from '$app/paths';
+	import { onMount } from 'svelte';
 
 	let { children, data }: LayoutProps = $props();
+	let dark = $state(false);
+
+	function toggleTheme() {
+		dark = !dark;
+		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+		localStorage.setItem('theme', dark ? 'dark' : 'light');
+	}
+
+	onMount(() => {
+		const saved = localStorage.getItem('theme');
+		if (saved) {
+			dark = saved === 'dark';
+		} else if (
+			typeof window !== 'undefined' &&
+			window.matchMedia('(prefers-color-scheme: dark)').matches
+		) {
+			dark = true;
+		}
+		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+	});
 
 	const now = $state(new Date());
 	const options = { month: 'short', year: 'numeric', timeZone: 'UTC' } as const;
@@ -52,12 +73,12 @@ OOOOO OOOOO O     OOOOO OOOOO OOOOO O   O OOOOO
 				<li><a href={resolve('/auth/login')}>Login</a></li>
 				<li><a href={resolve('/auth/register')}>Register</a></li>
 			{/if}
+			<li class="theme-toggle"><button onclick={toggleTheme}>{dark ? 'Light' : 'Dark'}</button></li>
 		</ul>
 	</nav>
 </header>
 <div class="credits">
 	<div class="publisher">• Chief Editor and Publisher - NNlk05 •</div>
-	<!-- More credits here if needed -->
 </div>
 <main>
 	{@render children()}
