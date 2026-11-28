@@ -9,9 +9,9 @@ import * as schema from '#lib/server/db/schema';
 export const auth = betterAuth({
 	baseURL: ORIGIN,
 	secret: BETTER_AUTH_SECRET,
-	database: drizzleAdapter(db, { 
+	database: drizzleAdapter(db, {
 		provider: 'pg',
-		schema 
+		schema
 	}),
 	emailAndPassword: { enabled: true },
 	plugins: [

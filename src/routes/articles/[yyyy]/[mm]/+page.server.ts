@@ -5,12 +5,7 @@ export const load: PageServerLoad = async ({ params }) => {
 	const year = Number(params.yyyy);
 	const month = Number(params.mm);
 
-	if (
-		!Number.isInteger(year) ||
-		!Number.isInteger(month) ||
-		month < 1 ||
-		month > 12
-	) {
+	if (!Number.isInteger(year) || !Number.isInteger(month) || month < 1 || month > 12) {
 		error(404, 'Invalid article date');
 	}
 

@@ -48,23 +48,11 @@
 <form onsubmit={handleRegister}>
 	<div class="form-group">
 		<label for="username">Username</label>
-		<input
-			type="text"
-			name="username"
-			id="username"
-			bind:value={username}
-			required
-		/>
+		<input type="text" name="username" id="username" bind:value={username} required />
 	</div>
 	<div class="form-group">
 		<label for="password">Password</label>
-		<input
-			type="password"
-			name="password"
-			id="password"
-			bind:value={password}
-			required
-		/>
+		<input type="password" name="password" id="password" bind:value={password} required />
 	</div>
 	<button type="submit" disabled={loading}>
 		{loading ? 'Registering...' : 'Register'}
@@ -72,5 +60,5 @@
 </form>
 
 <p>
-	Already have an account? <a href="{resolve("/auth/login")}">Login</a>
+	Already have an account? <a href={resolve('/auth/login')}>Login</a>
 </p>
