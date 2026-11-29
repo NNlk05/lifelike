@@ -67,7 +67,7 @@ OOOOO OOOOO O     OOOOO OOOOO OOOOO O   O OOOOO
 			<li><a href={resolve('/articles')}>Articles</a></li>
 			{#if data.session}
 				<li><a href={resolve('/dashboard')}>Dashboard</a></li>
-				<li><a href={resolve('/auth/logout')} method="POST">Logout</a></li>
+				<li><a href={resolve('/auth/logout')}>Logout</a></li>
 				<li><span>{data.user?.username}</span></li>
 			{:else}
 				<li><a href={resolve('/auth/login')}>Login</a></li>

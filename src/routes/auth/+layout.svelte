@@ -14,8 +14,6 @@
 <style>
 	.auth-container {
 		max-width: 400px;
-		margin: 2rem auto;
-		padding: 2rem;
 		text-align: center;
 	}
 </style>

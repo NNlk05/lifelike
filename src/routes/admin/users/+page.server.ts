@@ -1,7 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
 import { db } from '#lib/server/db/index.ts';
-import { user } from '#lib/server/db/auth.schema';
+import { user } from '#lib/server/db/auth.schema.ts';
 import { eq } from 'drizzle-orm';
 import { requireAdmin } from '#lib/server/auth-helpers.ts';
 

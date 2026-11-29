@@ -13,9 +13,9 @@
 
 [data-theme="dark"] {
 	--bg-color: #0a0a0a;
-	--text-color: #fff;
+	--text-color: #e1e1e1;
 	--border-color: #fff;
-	--link-color: #e0e0e0;
+	--link-color: #d0d0d0;
 	--link-hover-color: #fff;
 	--button-bg: #1a1a1a;
 	--button-text: #fff;
@@ -151,9 +151,6 @@ button {
 	background-color: var(--button-bg);
 	color: var(--button-text);
 	padding: 0.5rem;
-}
-
-.theme-toggle {
 }
 
 .theme-toggle button {

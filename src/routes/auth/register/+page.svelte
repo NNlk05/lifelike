@@ -18,6 +18,7 @@
 			headers: { 'Content-Type': 'application/json' },
 			credentials: 'include',
 			body: JSON.stringify({
+				name: username,
 				email: `${username}@localhost`,
 				username: username,
 				password: formData.get('password'),
