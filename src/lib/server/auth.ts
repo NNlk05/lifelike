@@ -6,6 +6,7 @@ import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { getRequestEvent } from '$app/server';
 import { db } from '#lib/server/db/index.ts';
 import * as schema from '#lib/server/db/schema.ts';
+import { sendEmail } from '#lib/server/email.ts';
 
 export const auth = betterAuth({
 	baseURL: ORIGIN,
@@ -14,7 +15,26 @@ export const auth = betterAuth({
 		provider: 'pg',
 		schema
 	}),
-	emailAndPassword: { enabled: true },
+	emailAndPassword: {
+		enabled: true,
+		async sendResetPassword({ user, url }) {
+			await sendEmail({
+				to: user.email,
+				subject: 'Reset your password',
+				html: `<p>Click <a href="${url}">here</a> to reset your password.</p>`
+			});
+		}
+	},
+	emailVerification: {
+		sendOnSignUp: true,
+		async sendVerificationEmail({ user, url }) {
+			await sendEmail({
+				to: user.email,
+				subject: 'Verify your email',
+				html: `<p>Click <a href="${url}">here</a> to verify your email address.</p>`
+			});
+		}
+	},
 	user: {
 		additionalFields: {
 			role: {

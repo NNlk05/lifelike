@@ -24,7 +24,7 @@
 		});
 		if (!response.ok) {
 			const data = await response.json();
-			error = data.error?.message || 'Login failed';
+			error = data.message || data.error?.message || 'Login failed';
 			loading = false;
 			return;
 		}

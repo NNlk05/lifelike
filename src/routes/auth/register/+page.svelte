@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 
 	let username = $state('');
+	let email = $state('');
 	let password = $state('');
 	let error = $state('');
 	let loading = $state(false);
@@ -19,7 +20,7 @@
 			credentials: 'include',
 			body: JSON.stringify({
 				name: username,
-				email: `${username}@localhost`,
+				email: formData.get('email'),
 				username: username,
 				password: formData.get('password'),
 				callbackURL: '/'
@@ -27,7 +28,7 @@
 		});
 		if (!response.ok) {
 			const data = await response.json();
-			error = data.error?.message || 'Registration failed';
+			error = data.message || data.error?.message || 'Registration failed';
 			loading = false;
 			return;
 		}
@@ -50,6 +51,10 @@
 	<div class="form-group">
 		<label for="username">Username</label>
 		<input type="text" name="username" id="username" bind:value={username} required />
+	</div>
+	<div class="form-group">
+		<label for="email">Email</label>
+		<input type="email" name="email" id="email" bind:value={email} required />
 	</div>
 	<div class="form-group">
 		<label for="password">Password</label>
