@@ -13,16 +13,23 @@
 	}
 
 	onMount(() => {
+		const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 		const saved = localStorage.getItem('theme');
-		if (saved) {
+		if (saved === 'light' || saved === 'dark') {
 			dark = saved === 'dark';
-		} else if (
-			typeof window !== 'undefined' &&
-			window.matchMedia('(prefers-color-scheme: dark)').matches
-		) {
-			dark = true;
+			document.documentElement.dataset.theme = saved;
+		} else {
+			dark = mediaQuery.matches;
 		}
-		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+
+		const handleSystemThemeChange = (event: MediaQueryListEvent) => {
+			if (!localStorage.getItem('theme')) {
+				dark = event.matches;
+			}
+		};
+
+		mediaQuery.addEventListener('change', handleSystemThemeChange);
+		return () => mediaQuery.removeEventListener('change', handleSystemThemeChange);
 	});
 
 	const now = $state(new Date());
@@ -33,9 +40,6 @@
 </script>
 
 <svelte:head>
-	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 	<link
