@@ -81,6 +81,14 @@ OOOOO OOOOO O     OOOOO OOOOO OOOOO O   O OOOOO
 	<div class="publisher">• Chief Editor and Publisher - NNlk05 •</div>
 </div>
 <main>
+	{#if data.needsEmailMigration}
+		<p>
+			Email sign-in is now enabled. <a href={resolve('/dashboard')}
+				>Add and verify an email address</a
+			>
+			on your dashboard to migrate your account.
+		</p>
+	{/if}
 	{@render children()}
 </main>
 <footer></footer>

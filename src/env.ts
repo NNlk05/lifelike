@@ -14,5 +14,9 @@ export const variables = defineEnvVars({
 	},
 	RESEND_FROM_EMAIL: {
 		description: 'Verified sender email address for Resend, e.g. `Lifelike <noreply@example.com>`.'
+	},
+	EMAIL_AUTH_ENABLED: {
+		description:
+			'Set to `true` to enable email authentication and migration, or `false` for username-only auth.'
 	}
 });

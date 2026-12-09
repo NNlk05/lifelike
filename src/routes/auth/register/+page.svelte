@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { makePlaceholderEmail } from '#lib/auth-email.ts';
+
+	let { data } = $props();
 
 	let username = $state('');
 	let email = $state('');
@@ -13,28 +16,31 @@
 		error = '';
 		const form = event.currentTarget as HTMLFormElement;
 		const formData = new FormData(form);
-		const username = formData.get('username') as string;
+		const usernameValue = (formData.get('username') as string).trim();
+		const emailValue = data.emailAuthEnabled
+			? (formData.get('email') as string).trim()
+			: makePlaceholderEmail(usernameValue);
 		const response = await fetch('/api/auth/sign-up/email', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			credentials: 'include',
 			body: JSON.stringify({
-				name: username,
-				email: formData.get('email'),
-				username: username,
+				name: usernameValue,
+				email: emailValue,
+				username: usernameValue,
 				password: formData.get('password'),
 				callbackURL: '/'
 			})
 		});
 		if (!response.ok) {
-			const data = await response.json();
-			error = data.message || data.error?.message || 'Registration failed';
+			const resData = await response.json();
+			error = resData.message || resData.error?.message || 'Registration failed';
 			loading = false;
 			return;
 		}
-		const data = await response.json();
-		if (data.redirect && data.url) {
-			window.location.href = data.url;
+		const resData = await response.json();
+		if (resData.redirect && resData.url) {
+			window.location.href = resData.url;
 		} else {
 			window.location.href = '/';
 		}
@@ -52,10 +58,12 @@
 		<label for="username">Username</label>
 		<input type="text" name="username" id="username" bind:value={username} required />
 	</div>
-	<div class="form-group">
-		<label for="email">Email</label>
-		<input type="email" name="email" id="email" bind:value={email} required />
-	</div>
+	{#if data.emailAuthEnabled}
+		<div class="form-group">
+			<label for="email">Email</label>
+			<input type="email" name="email" id="email" bind:value={email} required />
+		</div>
+	{/if}
 	<div class="form-group">
 		<label for="password">Password</label>
 		<input type="password" name="password" id="password" bind:value={password} required />
