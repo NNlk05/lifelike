@@ -1,6 +1,5 @@
-import { fail, redirect } from '@sveltejs/kit';
+import { fail } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
-import { auth } from '#lib/server/auth.ts';
 import { db } from '#lib/server/db/index.ts';
 import { article } from '#lib/server/db/schema';
 import { eq } from 'drizzle-orm';

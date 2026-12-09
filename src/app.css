@@ -402,14 +402,15 @@
 		margin-block-end: 1.1rem;
 	}
 
-	label {
+	label,
+	.field-label {
 		font-size: 0.88rem;
 		font-weight: 700;
 		letter-spacing: 0.02em;
 	}
 
-	input,
-	textarea {
+	input:not(.milkdown input):not([type='checkbox']),
+	textarea:not(.milkdown textarea) {
 		font: inherit;
 		width: 100%;
 		padding: 0.55rem 0.75rem;
@@ -449,7 +450,7 @@
 		min-height: 8.5rem;
 	}
 
-	button {
+	button:not(.milkdown button) {
 		font: inherit;
 		font-size: 0.92rem;
 		font-weight: 700;
@@ -467,17 +468,17 @@
 			opacity var(--transition-fast);
 	}
 
-	button:hover:not(:disabled) {
+	button:not(.milkdown button):hover:not(:disabled) {
 		background-color: var(--accent-color);
 		border-color: var(--accent-color);
 		color: var(--button-hover-text);
 	}
 
-	button:active:not(:disabled) {
+	button:not(.milkdown button):active:not(:disabled) {
 		opacity: 0.88;
 	}
 
-	button:disabled {
+	button:not(.milkdown button):disabled {
 		opacity: 0.5;
 		cursor: not-allowed;
 	}
@@ -571,6 +572,66 @@
 
 	tbody tr:hover {
 		background-color: var(--accent-tint);
+	}
+
+	.markdown-editor {
+		border: 1px solid var(--input-border);
+		border-radius: var(--radius);
+		background-color: var(--surface-raised);
+		overflow: visible;
+	}
+
+	.markdown-editor .milkdown {
+		--crepe-color-background: var(--surface-raised);
+		--crepe-color-on-background: var(--text-color);
+		--crepe-color-surface: var(--surface-color);
+		--crepe-color-surface-low: var(--bg-color);
+		--crepe-color-on-surface: var(--text-color);
+		--crepe-color-on-surface-variant: var(--muted-color);
+		--crepe-color-outline: var(--border-subtle);
+		--crepe-color-primary: var(--accent-color);
+		--crepe-color-secondary: var(--accent-tint);
+		--crepe-color-on-secondary: var(--text-color);
+		--crepe-color-inverse: var(--text-color);
+		--crepe-color-on-inverse: var(--bg-color);
+		--crepe-color-inline-code: var(--accent-color);
+		--crepe-color-error: var(--error-color);
+		--crepe-color-hover: var(--accent-tint);
+		--crepe-color-selected: var(--accent-tint);
+		--crepe-color-inline-area: var(--table-header-bg);
+		--crepe-base-font-size: 16px;
+		--crepe-font-title: 'Courier Prime', 'Courier New', Courier, monospace;
+		--crepe-font-default: 'Courier Prime', 'Courier New', Courier, monospace;
+		--crepe-font-code: 'Courier Prime', 'Courier New', Courier, monospace;
+		--crepe-shadow-1: var(--shadow-sm);
+		--crepe-shadow-2: var(--shadow-sm);
+		min-height: 20rem;
+	}
+
+	.markdown-editor .milkdown .ProseMirror {
+		padding: 1rem 1.25rem;
+		min-height: 17rem;
+	}
+
+	.article-content {
+		& img {
+			max-width: 100%;
+			height: auto;
+			border: 1px solid var(--border-subtle);
+			border-radius: var(--radius);
+		}
+
+		& pre {
+			background-color: var(--surface-color);
+			border: 1px solid var(--border-subtle);
+			border-radius: var(--radius);
+			padding: 0.85rem 1rem;
+		}
+
+		& input[type='checkbox'] {
+			width: auto;
+			margin-inline-end: 0.5rem;
+		}
 	}
 }
 
