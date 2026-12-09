@@ -2,6 +2,7 @@
 	import type { LayoutProps } from './$types';
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
+	import '../app.css';
 
 	let { children, data }: LayoutProps = $props();
 	let dark = $state(false);
@@ -46,8 +47,6 @@
 		href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap"
 		rel="stylesheet"
 	/>
-
-	<link rel="stylesheet" href="/css/style.css" />
 </svelte:head>
 <header>
 	A MONTHLY NEWSLETTER FOR SUBSCRIBERS OF JOHN CONWAY'S GAME OF LIFE AND RELATED CELLULAR AUTOMATA
