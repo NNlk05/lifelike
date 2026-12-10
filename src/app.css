@@ -128,6 +128,7 @@
 	form,
 	input,
 	textarea,
+	select,
 	button,
 	table,
 	th,
@@ -286,7 +287,7 @@
 		text-decoration-style: solid;
 	}
 
-	:where(a, button, input, textarea):focus-visible {
+	:where(a, button, input, textarea, select):focus-visible {
 		outline: 2px solid var(--accent-color);
 		outline-offset: 2px;
 	}
@@ -409,8 +410,26 @@
 		letter-spacing: 0.02em;
 	}
 
-	input:not(.milkdown input):not([type='checkbox']),
-	textarea:not(.milkdown textarea) {
+	.checkbox-label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-weight: 400;
+		font-size: 0.85rem;
+		color: var(--muted-color);
+		cursor: pointer;
+	}
+
+	.checkbox-label input[type='checkbox'] {
+		width: auto;
+		margin: 0;
+	}
+
+	:where(
+		input:not(.milkdown input):not([type='checkbox']),
+		textarea:not(.milkdown textarea),
+		select:not(.milkdown select)
+	) {
 		font: inherit;
 		width: 100%;
 		padding: 0.55rem 0.75rem;
@@ -450,7 +469,7 @@
 		min-height: 8.5rem;
 	}
 
-	button:not(.milkdown button) {
+	:where(button:not(.milkdown button)) {
 		font: inherit;
 		font-size: 0.92rem;
 		font-weight: 700;
@@ -468,17 +487,17 @@
 			opacity var(--transition-fast);
 	}
 
-	button:not(.milkdown button):hover:not(:disabled) {
+	:where(button:not(.milkdown button)):hover:not(:disabled) {
 		background-color: var(--accent-color);
 		border-color: var(--accent-color);
 		color: var(--button-hover-text);
 	}
 
-	button:not(.milkdown button):active:not(:disabled) {
+	:where(button:not(.milkdown button)):active:not(:disabled) {
 		opacity: 0.88;
 	}
 
-	button:not(.milkdown button):disabled {
+	:where(button:not(.milkdown button)):disabled {
 		opacity: 0.5;
 		cursor: not-allowed;
 	}
@@ -487,7 +506,8 @@
 		background: none;
 		border: 1px solid var(--border-subtle);
 		border-radius: var(--radius);
-		padding: 0.15rem 0.5rem;
+		padding: 0.1rem 0.45rem;
+		line-height: 1.2;
 		font-weight: 400;
 		font-size: 0.82rem;
 		letter-spacing: 0.02em;
@@ -499,6 +519,46 @@
 		background-color: var(--accent-tint);
 		border-color: var(--accent-color);
 		color: var(--accent-color);
+	}
+
+	nav .nav-logout-form {
+		display: inline;
+		border: none;
+		background: none;
+		box-shadow: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	nav .nav-logout-form button {
+		display: inline-block;
+		padding: 0.15rem 0.35rem;
+		border: none;
+		border-radius: 2px;
+		background: transparent;
+		color: var(--text-color);
+		font: inherit;
+		font-style: italic;
+		font-weight: 400;
+		letter-spacing: inherit;
+		text-decoration: underline;
+		text-decoration-style: dotted;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+		text-decoration-color: var(--border-subtle);
+		cursor: pointer;
+		transition:
+			background-color var(--transition-fast),
+			color var(--transition-fast),
+			text-decoration-color var(--transition-fast);
+	}
+
+	nav .nav-logout-form button:hover:not(:disabled) {
+		background-color: var(--accent-tint);
+		border-color: transparent;
+		color: var(--accent-color);
+		text-decoration-style: solid;
+		text-decoration-color: currentColor;
 	}
 
 	.error {
@@ -536,6 +596,24 @@
 		padding: 0;
 		margin: 0;
 		display: inline;
+	}
+
+	td form.inline-form {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	td form.inline-form select,
+	td form.inline-form input {
+		width: auto;
+		min-width: 9rem;
+		padding: 0.4rem 0.6rem;
+	}
+
+	.table-wrap {
+		width: 100%;
+		overflow-x: auto;
 	}
 
 	table {
@@ -578,6 +656,7 @@
 		border: 1px solid var(--input-border);
 		border-radius: var(--radius);
 		background-color: var(--surface-raised);
+		min-height: 20rem;
 		overflow: visible;
 	}
 
@@ -643,11 +722,6 @@
 	nav ul {
 		gap: 0.35rem 0.75rem;
 		font-size: 0.8rem;
-	}
-
-	table {
-		display: block;
-		overflow-x: auto;
 	}
 }
 

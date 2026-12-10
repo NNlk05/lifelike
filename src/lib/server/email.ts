@@ -7,16 +7,23 @@ if (emailAuthEnabled) {
 	if (!RESEND_FROM_EMAIL) throw new Error('RESEND_FROM_EMAIL is not set');
 }
 
-export async function sendEmail(params: { to: string; subject: string; html: string }) {
-	if (!RESEND_API_KEY) throw new Error('RESEND_API_KEY is not set');
+const resendClient = RESEND_API_KEY ? new Resend(RESEND_API_KEY) : null;
+
+export async function sendEmail(params: {
+	to: string;
+	subject: string;
+	html: string;
+	text?: string;
+}) {
+	if (!resendClient) throw new Error('RESEND_API_KEY is not set');
 	if (!RESEND_FROM_EMAIL) throw new Error('RESEND_FROM_EMAIL is not set');
 
-	const resend = new Resend(RESEND_API_KEY);
-	const { error } = await resend.emails.send({
+	const { error } = await resendClient.emails.send({
 		from: RESEND_FROM_EMAIL,
 		to: params.to,
 		subject: params.subject,
-		html: params.html
+		html: params.html,
+		...(params.text !== undefined ? { text: params.text } : {})
 	});
 
 	if (error) {

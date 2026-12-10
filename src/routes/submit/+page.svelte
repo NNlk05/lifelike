@@ -4,6 +4,7 @@
 
 	let { form } = $props();
 	let content = $state('');
+	let submitting = $state(false);
 </script>
 
 <h1>Submit Article</h1>
@@ -12,7 +13,16 @@
 	<p class="error">{form.error}</p>
 {/if}
 
-<form method="POST" use:enhance>
+<form
+	method="POST"
+	use:enhance={() => {
+		submitting = true;
+		return async ({ update }) => {
+			await update();
+			submitting = false;
+		};
+	}}
+>
 	<div class="form-group">
 		<label for="title">Title</label>
 		<input type="text" name="title" id="title" required />
@@ -21,5 +31,5 @@
 		<span class="field-label">Content</span>
 		<MarkdownEditor name="content" bind:value={content} />
 	</div>
-	<button type="submit">Submit</button>
+	<button type="submit" disabled={submitting}>{submitting ? 'Submitting...' : 'Submit'}</button>
 </form>

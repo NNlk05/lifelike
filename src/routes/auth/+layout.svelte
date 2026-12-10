@@ -7,13 +7,19 @@
 	<title>Auth | LIFELIKE</title>
 </svelte:head>
 
-<main class="auth-container">
+<div class="auth-container">
 	{@render children()}
-</main>
+</div>
 
 <style>
 	.auth-container {
+		width: 100%;
 		max-width: 400px;
+		margin-inline: auto;
+	}
+
+	.auth-container :global(h1),
+	.auth-container :global(> p) {
 		text-align: center;
 	}
 </style>

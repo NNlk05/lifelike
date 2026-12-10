@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import '@milkdown/crepe/theme/common/style.css';
 
 	let {
 		name,
@@ -12,6 +13,7 @@
 	} = $props();
 
 	let container: HTMLDivElement | undefined = $state();
+	let loadError = $state('');
 
 	onMount(() => {
 		let destroyed = false;
@@ -19,40 +21,43 @@
 
 		async function initEditor() {
 			if (!container) return;
-			await import('@milkdown/crepe/theme/common/style.css');
-			const { Crepe, CrepeFeature } = await import('@milkdown/crepe');
-			if (destroyed || !container) return;
+			try {
+				const { Crepe, CrepeFeature } = await import('@milkdown/crepe');
+				if (destroyed || !container) return;
 
-			const crepe = new Crepe({
-				root: container,
-				defaultValue: value,
-				features: {
-					[CrepeFeature.AI]: false,
-					[CrepeFeature.TopBar]: true
-				},
-				featureConfigs: {
-					[CrepeFeature.Placeholder]: {
-						text: placeholder,
-						mode: 'block'
+				const crepe = new Crepe({
+					root: container,
+					defaultValue: value,
+					features: {
+						[CrepeFeature.AI]: false,
+						[CrepeFeature.TopBar]: true
+					},
+					featureConfigs: {
+						[CrepeFeature.Placeholder]: {
+							text: placeholder,
+							mode: 'block'
+						}
 					}
-				}
-			});
-
-			crepe.on((listener) => {
-				listener.markdownUpdated((_ctx, markdown) => {
-					value = markdown;
 				});
-			});
 
-			await crepe.create();
-			if (destroyed) {
-				await crepe.destroy();
-				return;
+				crepe.on((listener) => {
+					listener.markdownUpdated((_ctx, markdown) => {
+						value = markdown;
+					});
+				});
+
+				await crepe.create();
+				if (destroyed) {
+					await crepe.destroy();
+					return;
+				}
+				crepeInstance = crepe;
+			} catch (err) {
+				loadError = err instanceof Error ? err.message : 'Failed to load Markdown editor';
 			}
-			crepeInstance = crepe;
 		}
 
-		initEditor();
+		void initEditor();
 
 		return () => {
 			destroyed = true;
@@ -65,4 +70,7 @@
 </script>
 
 <input type="hidden" {name} {value} />
+{#if loadError}
+	<p class="error">{loadError}</p>
+{/if}
 <div bind:this={container} class="markdown-editor"></div>

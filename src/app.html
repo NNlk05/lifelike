@@ -11,10 +11,12 @@
 		<link rel="manifest" href="/manifest.webmanifest" />
 		<script>
 			(() => {
-				const saved = localStorage.getItem('theme');
-				if (saved === 'light' || saved === 'dark') {
-					document.documentElement.dataset.theme = saved;
-				}
+				try {
+					const saved = localStorage.getItem('theme');
+					if (saved === 'light' || saved === 'dark') {
+						document.documentElement.dataset.theme = saved;
+					}
+				} catch {}
 			})();
 		</script>
 		%sveltekit.head%

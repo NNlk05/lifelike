@@ -1,2 +1,0 @@
-ALTER TABLE "user" ALTER COLUMN "name" DROP NOT NULL;
-ALTER TABLE "user" DROP COLUMN IF EXISTS "display_username";

@@ -7,10 +7,3 @@ export const POST: RequestHandler = async (event) => {
 	});
 	return new Response(null, { status: 302, headers: { location: '/' } });
 };
-
-export const GET: RequestHandler = async (event) => {
-	await auth.api.signOut({
-		headers: event.request.headers
-	});
-	return new Response(null, { status: 302, headers: { location: '/' } });
-};

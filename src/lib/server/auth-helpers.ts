@@ -1,25 +1,24 @@
-import { redirect } from '@sveltejs/kit';
-import { auth } from '#lib/server/auth.ts';
+import { redirect, type RequestEvent } from '@sveltejs/kit';
+import { canModerate, isAdmin } from '#lib/roles.ts';
 
-export async function getSessionUser(event: any) {
-	const session = await auth.api.getSession({ headers: event.request.headers });
-	if (!session) {
+export async function getSessionUser(event: RequestEvent) {
+	if (!event.locals.user) {
 		throw redirect(302, '/auth/login');
 	}
-	return session.user;
+	return event.locals.user;
 }
 
-export async function requireEditor(event: any) {
+export async function requireModerator(event: RequestEvent) {
 	const user = await getSessionUser(event);
-	if (user.role !== 'editor' && user.role !== 'admin') {
+	if (!canModerate(user.role)) {
 		throw redirect(302, '/');
 	}
 	return user;
 }
 
-export async function requireAdmin(event: any) {
+export async function requireAdmin(event: RequestEvent) {
 	const user = await getSessionUser(event);
-	if (user.role !== 'admin') {
+	if (!isAdmin(user.role)) {
 		throw redirect(302, '/');
 	}
 	return user;

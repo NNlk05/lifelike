@@ -1,16 +1,23 @@
 import type { LayoutServerLoad } from './$types';
-import { auth } from '#lib/server/auth.ts';
 import { emailAuthEnabled } from '#lib/server/auth-config.ts';
 import { isPlaceholderEmail } from '#lib/auth-email.ts';
 
 export const load: LayoutServerLoad = async (event) => {
-	const session = await auth.api.getSession({ headers: event.request.headers });
+	const user = event.locals.user ?? null;
+	const session = event.locals.session ?? null;
+	const formattedDate = new Intl.DateTimeFormat('en-US', {
+		month: 'short',
+		year: 'numeric',
+		timeZone: 'UTC'
+	})
+		.format(new Date())
+		.toUpperCase();
+
 	return {
-		user: session?.user ?? null,
-		session: session?.session ?? null,
+		user,
+		session,
 		emailAuthEnabled,
-		needsEmailMigration: Boolean(
-			emailAuthEnabled && session && isPlaceholderEmail(session.user.email)
-		)
+		needsEmailMigration: Boolean(emailAuthEnabled && user && isPlaceholderEmail(user.email)),
+		formattedDate
 	};
 };

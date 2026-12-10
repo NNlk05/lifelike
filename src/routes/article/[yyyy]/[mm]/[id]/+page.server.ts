@@ -2,7 +2,7 @@ import { error } from '@sveltejs/kit';
 import { and, eq, gte, lt } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
 import { db } from '#lib/server/db/index.ts';
-import { article } from '#lib/server/db/schema';
+import { article } from '#lib/server/db/schema.ts';
 
 export const load: PageServerLoad = async ({ params }) => {
 	const year = Number(params.yyyy);
@@ -32,6 +32,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		.where(
 			and(
 				eq(article.id, idNum),
+				eq(article.status, 'approved'),
 				gte(article.createdAt, new Date(start)),
 				lt(article.createdAt, new Date(end))
 			)

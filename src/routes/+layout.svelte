@@ -2,20 +2,38 @@
 	import type { LayoutProps } from './$types';
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
+	import { canModerate, isAdmin } from '#lib/roles.ts';
 	import '../app.css';
 
 	let { children, data }: LayoutProps = $props();
 	let dark = $state(false);
 
+	function readStoredTheme(): string | null {
+		try {
+			return localStorage.getItem('theme');
+		} catch {
+			return null;
+		}
+	}
+
+	function writeStoredTheme(theme: 'dark' | 'light') {
+		try {
+			localStorage.setItem('theme', theme);
+		} catch {
+			return;
+		}
+	}
+
 	function toggleTheme() {
 		dark = !dark;
-		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-		localStorage.setItem('theme', dark ? 'dark' : 'light');
+		const nextTheme = dark ? 'dark' : 'light';
+		document.documentElement.dataset.theme = nextTheme;
+		writeStoredTheme(nextTheme);
 	}
 
 	onMount(() => {
 		const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-		const saved = localStorage.getItem('theme');
+		const saved = readStoredTheme();
 		if (saved === 'light' || saved === 'dark') {
 			dark = saved === 'dark';
 			document.documentElement.dataset.theme = saved;
@@ -24,7 +42,7 @@
 		}
 
 		const handleSystemThemeChange = (event: MediaQueryListEvent) => {
-			if (!localStorage.getItem('theme')) {
+			if (!readStoredTheme()) {
 				dark = event.matches;
 			}
 		};
@@ -32,12 +50,6 @@
 		mediaQuery.addEventListener('change', handleSystemThemeChange);
 		return () => mediaQuery.removeEventListener('change', handleSystemThemeChange);
 	});
-
-	const now = $state(new Date());
-	const options = { month: 'short', year: 'numeric', timeZone: 'UTC' } as const;
-	let formattedDate = $derived.by(() =>
-		new Intl.DateTimeFormat('en-US', options).format(now).toUpperCase()
-	);
 </script>
 
 <svelte:head>
@@ -51,7 +63,7 @@
 <header>
 	A MONTHLY NEWSLETTER FOR SUBSCRIBERS OF JOHN CONWAY'S GAME OF LIFE AND RELATED CELLULAR AUTOMATA
 	<div class="wordmark">
-		<pre>
+		<pre role="img" aria-label="LIFELIKE">
 O     OOOOO OOOOO OOOOO O     OOOOO O   O OOOOO
 O       O   O     O     O       O   O  O  O    
 O       O   OOO   OOO   O       O   OOO   OOO  
@@ -62,16 +74,25 @@ OOOOO OOOOO O     OOOOO OOOOO OOOOO O   O OOOOO
 
 	<div class="issue-date-row">
 		<div class="left">NUMBER 0</div>
-		<div class="right">{formattedDate}</div>
+		<div class="right">{data.formattedDate}</div>
 	</div>
 	<nav>
 		<ul>
 			<li><a href={resolve('/')}>Home</a></li>
 			<li><a href={resolve('/articles')}>Articles</a></li>
 			{#if data.session}
-				<li><a href={resolve('/dashboard')}>Dashboard</a></li>
-				<li><a href={resolve('/auth/logout')}>Logout</a></li>
-				<li><span>{data.user?.username}</span></li>
+				{#if canModerate(data.user?.role)}
+					<li><a href={resolve('/review')}>Review</a></li>
+				{/if}
+				{#if isAdmin(data.user?.role)}
+					<li><a href={resolve('/admin/users')}>Users</a></li>
+				{/if}
+				<li>
+					<form method="POST" action={resolve('/auth/logout')} class="nav-logout-form">
+						<button type="submit">Logout</button>
+					</form>
+				</li>
+				<li><a href={resolve('/dashboard')}>{data.user?.username}</a></li>
 			{:else}
 				<li><a href={resolve('/auth/login')}>Login</a></li>
 				<li><a href={resolve('/auth/register')}>Register</a></li>
